@@ -1,6 +1,6 @@
 import './App.css'
-import Pagina from './pages/inicio'
-import logo from './assets/web logo.jpg'
+import Pagina from './inicio'
+import logo from '../public/web logo.jpg'
 
 function App() {
 

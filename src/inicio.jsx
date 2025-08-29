@@ -1,16 +1,13 @@
-import cake from '../assets/web3.jpg'
-import zepeline from '../assets/web7.jpg'
-import genovesa from '../assets/web2.jpg'
-import cobitos from '../assets/web1.jpg'
-import reposteria from '../assets/web4.jpg'
-import snacks from '../assets/web5.jpg'
-import tortas from '../assets/web6.jpg'
+import {products} from './data'
 
 export default function inicio(){
+    
+    console.log(products);
+
     return(
         <>
             <main className='bg-[#F7F7F7] pt-2'>
-                    <section className='flex flex-column items-center justify-center'>
+                {/* <section className='flex flex-column items-center justify-center'>
                     <img className='w-[95%] rounded-[20px]' src={cake} alt='cake'/>
                     <h1 className='absolute text-white top-[42%] text-[60px] font-bold'>Para los gustos, los sabores</h1>
                     <h2 className='absolute text-white text-[45px] font-light top-[56%]'>Ahora piña colada</h2>
@@ -57,8 +54,29 @@ export default function inicio(){
                             <button className='w-[150px] h-[45px] bg-red-600 rounded-[10px] text-white mb-1 hover:bg-red-800 duration-100 ease-in-out'>Añadir Carrito</button>
                         </div>
                     </div>
-                    </section>
+                    </section>*/}
+            
+
+                {products.map((product)=>(
+                    <Product productProps = {product}
+                    />
+                ))}
+
                 </main>
+        </>
+    )
+}
+
+function Product(props){
+    return(
+        <>
+            <div className='bg-[#E2E1Df] w-[300px] h-[450px] flex flex-col items-center justify-center rounded-[10px] mr-[75px]'>
+                            <img className='border-white border-2 rounded-full w-[100px] mb-1 mt-1' src={props.productProps.imagen} alt='genovesa'/>
+                            <h3 className='text-[16px] font-bold'>{props.productProps.nombre}</h3>
+                            <p className='mb-1 text-center text-[14px]'>{props.productProps.descripcion}</p>
+                            <button className='w-[150px] h-[45px] bg-red-600 rounded-[10px] text-white mb-1 hover:bg-red-800 duration-100 ease-in-out'>Añadir Carrito</button>
+                        </div>
+            
         </>
     )
 }
